@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+python-multipart
+sentence-transformers
+chromadb
+google-generativeai
+openai-whisper
+deep-translator
+pydantic
+python-dotenv

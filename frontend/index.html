@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>SahakarMitra 2.0 | தமிழ்நாடு உழவர் & கூட்டுறவு சேவை தளம்</title>
+    <meta name="description" content="SahakarMitra - AI-Powered Farmer-Centric AgriTech & Cooperative Legal Platform for Tamil Nadu Farmers. Real-time Agro-Weather, Mandi Prices, Schemes, Crop Health & Voice AI.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mukta+Malar:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Remix Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="theme-default">
+    <!-- Main Application Wrapper -->
+    <div class="app-layout">
+        
+        <!-- Top Gov & Platform Bar -->
+        <header class="top-navbar" id="top-navbar">
+            <div class="nav-brand-section">
+                <div class="brand-emblem">
+                    <i class="ri-plant-fill"></i>
+                </div>
+                <div class="brand-details">
+                    <div class="brand-title-row">
+                        <h1 class="brand-title" id="txt-app-title">SahakarMitra 2.0</h1>
+                        <span class="gov-badge" id="txt-gov-badge">தமிழ்நாடு அரசு கூட்டுறவு</span>
+                    </div>
+                    <p class="brand-subtitle" id="txt-app-subtitle">உழவர் ஆலோசனை & கூட்டுறவு சங்கங்களின் AI வழிகாட்டி</p>
+                </div>
+            </div>
+
+            <!-- Header Quick Actions & Controls -->
+            <div class="nav-controls">
+                <!-- Location Quick Badge -->
+                <button type="button" class="location-pill-btn" id="btn-location-modal" title="Change Location / இடத்தை மாற்றுக">
+                    <i class="ri-map-pin-2-fill location-icon"></i>
+                    <div class="loc-text-col">
+                        <span class="loc-label" id="txt-loc-label">மாவட்டம் / District</span>
+                        <span class="loc-name" id="current-district-name">தஞ்சாவூர் (Thanjavur)</span>
+                    </div>
+                    <i class="ri-arrow-down-s-line loc-arrow"></i>
+                </button>
+
+                <!-- Network Status Pill -->
+                <div class="network-pill online" id="network-pill" title="Network Status">
+                    <span class="pulse-dot"></span>
+                    <span id="network-status-text">Online</span>
+                </div>
+
+                <!-- Accessibility / High Contrast Toggle -->
+                <button type="button" class="ctrl-icon-btn" id="btn-contrast-toggle" title="High Contrast Mode / வெளிச்ச முறை">
+                    <i class="ri-contrast-2-line"></i>
+                </button>
+
+                <!-- Font Size Zoom Toggle -->
+                <button type="button" class="ctrl-icon-btn" id="btn-fontsize-toggle" title="Large Text / பெரிய எழுத்து">
+                    <i class="ri-font-size-2"></i>
+                </button>
+
+                <!-- Global Audio Stop Button -->
+                <button type="button" id="global-stop-audio-btn" class="stop-audio-pill-btn" title="Stop Voice Playback" style="display: none;">
+                    <i class="ri-stop-circle-fill"></i>
+                    <span id="txt-stop-audio">Stop Voice</span>
+                </button>
+
+                <!-- Language Switcher Button -->
+                <div class="lang-switch-container">
+                    <button type="button" class="lang-toggle-btn active" id="btn-lang-ta" data-lang="ta">தமிழ்</button>
+                    <button type="button" class="lang-toggle-btn" id="btn-lang-en" data-lang="en">ENG</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dynamic Weather & Agro Alert Ribbon -->
+        <div class="agro-weather-ribbon" id="agro-weather-ribbon">
+            <div class="ribbon-content">
+                <div class="ribbon-weather-card">
+                    <i class="ri-sun-cloudy-fill ribbon-weather-icon" id="ribbon-w-icon"></i>
+                    <div class="ribbon-w-info">
+                        <span class="w-temp" id="ribbon-w-temp">32°C</span>
+                        <span class="w-cond" id="ribbon-w-cond">பகுதி மேகமூட்டம் (Partly Cloudy)</span>
+                    </div>
+                </div>
+                <div class="ribbon-divider"></div>
+                <div class="ribbon-stats">
+                    <span class="stat-pill"><i class="ri-drop-line"></i> <strong id="ribbon-humidity">68%</strong> <span class="dim" id="lbl-humidity">ஈரப்பதம்</span></span>
+                    <span class="stat-pill"><i class="ri-windy-line"></i> <strong id="ribbon-wind">14 km/h</strong> <span class="dim" id="lbl-wind">காற்று</span></span>
+                    <span class="stat-pill highlight-green" id="ribbon-spray-pill"><i class="ri-shield-check-line"></i> <span id="ribbon-spraying-status">மருந்து தெளிக்க உகந்தது</span></span>
+                </div>
+                <div class="ribbon-advisory-scroll">
+                    <i class="ri-broadcast-fill advisory-icon"></i>
+                    <marquee behavior="scroll" direction="left" scrollamount="4" id="ribbon-advisory-ticker">
+                        🌾 சம்பா பருவ நெல் நடவு மற்றும் உரம் தேவைகளுக்கு உங்கள் அருகிலுள்ள தொடக்க வேளாண்மை கூட்டுறவு கடன் சங்கத்தை (PACCS) அணுகவும்!
+                    </marquee>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs Bar -->
+        <nav class="main-tab-nav" id="main-tab-nav" role="tablist">
+            <button type="button" class="nav-tab active" data-tab="tab-dashboard" role="tab" id="tab-btn-dashboard">
+                <i class="ri-dashboard-3-line"></i>
+                <span class="tab-label" id="txt-tab-dashboard">🌾 உழவர் முகப்பு</span>
+            </button>
+            <button type="button" class="nav-tab" data-tab="tab-assistant" role="tab" id="tab-btn-assistant">
+                <i class="ri-robot-2-line"></i>
+                <span class="tab-label" id="txt-tab-assistant">🤖 AI உதவியாளர்</span>
+                <span class="tab-hot-badge">Voice</span>
+            </button>
+            <button type="button" class="nav-tab" data-tab="tab-weather" role="tab" id="tab-btn-weather">
+                <i class="ri-cloud-windy-line"></i>
+                <span class="tab-label" id="txt-tab-weather">🌦️ வானிலை & நீர்</span>
+            </button>
+            <button type="button" class="nav-tab" data-tab="tab-schemes" data-role="tab" id="tab-btn-schemes">
+                <i class="ri-government-line"></i>
+                <span class="tab-label" id="txt-tab-schemes">🏛️ அரசு மானியங்கள்</span>
+            </button>
+            <button type="button" class="nav-tab" data-tab="tab-journal" role="tab" id="tab-btn-journal">
+                <i class="ri-booklet-line"></i>
+                <span class="tab-label" id="txt-tab-journal">📝 விவசாய நாட்குறிப்பு</span>
+            </button>
+        </nav>
+
+        <!-- Main Workspace Area -->
+        <main class="main-content" id="main-content-viewport">
+
+            <!-- ============================================== -->
+            <!-- TAB 1: FARM DASHBOARD OVERVIEW -->
+            <!-- ============================================== -->
+            <section class="tab-page-view active" id="tab-dashboard">
+                <div class="dashboard-grid">
+                    
+                    <!-- Quick Voice Action Box -->
+                    <div class="dash-card voice-action-card">
+                        <div class="voice-card-body">
+                            <div class="voice-card-content">
+                                <div class="voice-tag"><i class="ri-mic-fill"></i> <span id="txt-voice-hero-tag">குரல் வழி உடனடி உதவி</span></div>
+                                <h3 id="txt-voice-hero-title">பேசி விடை பெறுங்கள்!</h3>
+                                <p id="txt-voice-hero-desc">கூட்டுறவு கடன், உரம் மானியம் அல்லது பயிர் பூச்சி தாக்குதல் பற்றி தமிழில் கேளுங்கள்.</p>
+                                <div class="voice-prompt-chips" id="dash-voice-prompt-chips">
+                                    <button type="button" class="prompt-chip" data-query="தொடக்க கூட்டுறவு கடன் சங்கத்தில் பயிர்க்கடன் பெறுவது எப்படி?">🌾 பயிர்க்கடன் பெறுவது எப்படி?</button>
+                                    <button type="button" class="prompt-chip" data-query="கூட்டுறவு சங்கத்தில் உரம் மானியம் யாருக்கு கிடைக்கும்?">🌱 உரம் மானியம் நிபந்தனைகள்</button>
+                                    <button type="button" class="prompt-chip" data-query="தமிழ்நாடு கூட்டுறவு சட்டம் பிரிவு 32 என்றால் என்ன?">⚖️ பிரிவு 32 நிர்வாக குழு</button>
+                                </div>
+                            </div>
+                            <div class="voice-card-mic-wrapper">
+                                <button type="button" class="hero-mic-btn" id="btn-hero-mic" title="Click to Speak / பேச அழுத்தவும்">
+                                    <i class="ri-mic-2-fill"></i>
+                                    <span class="mic-pulse-ring"></span>
+                                </button>
+                                <span class="mic-hint-text" id="txt-mic-tap-hint">பேச தட்டவும்</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Smart Alerts & Government Subsidies Spotlight -->
+                    <div class="dash-card alerts-schemes-card">
+                        <div class="card-header-flex">
+                            <div class="header-icon-title">
+                                <div class="badge-icon-bg amber"><i class="ri-notification-3-fill"></i></div>
+                                <div>
+                                    <h2 class="card-title" id="txt-smart-alerts-title">அவசர அறிவிப்புகள் & கூட்டுறவு செய்திகள்</h2>
+                                    <p class="card-subtitle" id="txt-smart-alerts-subtitle">உங்கள் வட்டார விவசாய தேவைகள்</p>
+                                </div>
+                            </div>
+                            <span class="badge-count" id="unread-alert-count">3 புதியது</span>
+                        </div>
+
+                        <div class="smart-alert-list" id="smart-alert-list">
+                            <!-- Dynamically localized by script.js -->
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- ============================================== -->
+            <!-- TAB 2: SAHAKARMITRA AI ASSISTANT (CHAT & VOICE) -->
+            <!-- ============================================== -->
+            <section class="tab-page-view" id="tab-assistant">
+                <div class="assistant-container">
+                    
+                    <!-- Assistant Header / Info Bar -->
+                    <div class="assistant-header-bar">
+                        <div class="assistant-meta">
+                            <div class="ai-avatar"><i class="ri-robot-2-fill"></i></div>
+                            <div>
+                                <h3 id="txt-ai-chat-title">சககாரமித்ரா AI (SahakarMitra)</h3>
+                                <p id="txt-ai-chat-subtitle">தமிழ்நாடு கூட்டுறவு சட்டங்கள் & விவசாய வழிகாட்டி • Act 1983 & RAG Engine</p>
+                            </div>
+                        </div>
+                        <div class="assistant-top-actions">
+                            <div class="ai-lang-pill">
+                                <span id="lbl-ai-reply-lang">பதில் மொழி:</span>
+                                <select id="lang-select" class="lang-dropdown">
+                                    <option value="ta" selected>தமிழ் (Tamil)</option>
+                                    <option value="en">English</option>
+                                </select>
+                            </div>
+                            <button type="button" id="clear-chat-btn" class="icon-action-btn" title="Clear Conversation / உரையாடலை அழிக்க">
+                                <i class="ri-delete-bin-6-line"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Quick Query Suggestion Carousel -->
+                    <div class="prompt-chips-bar" id="assistant-prompt-chips">
+                        <span class="chips-hint" id="txt-chips-hint">பரிந்துரைக்கப்பட்ட கேள்விகள்:</span>
+                        <button type="button" class="chip-item" data-query="கூட்டுறவு சங்கத்தில் பொதுக்குழு கூட்டம் நடத்துவதற்கான விதிகள் என்ன?">📋 பொதுக்குழு விதிகள்</button>
+                        <button type="button" class="chip-item" data-query="ஒரு உறுப்பினரை சங்கத்திலிருந்து நீக்க முடியுமா? அதன் நடைமுறை என்ன?">❌ உறுப்பினர் நீக்கம் (பிரிவு 25)</button>
+                        <button type="button" class="chip-item" data-query="கூட்டுறவு சங்க நிர்வாக குழுவை கலைக்கும் அதிகாரம் யாருக்கு உள்ளது?">⚖️ நிர்வாக குழு கலைப்பு (பிரிவு 88)</button>
+                        <button type="button" class="chip-item" data-query="பயிர்க்கடன் தள்ளுபடி மற்றும் வட்டி மானிய சட்ட நடைமுறைகள் என்ன?">💰 பயிர்க்கடன் மானிய விதிகள்</button>
+                        <button type="button" class="chip-item" data-query="கூட்டுறவு சங்க கணக்கு தணிக்கை (Audit) நடைமுறை என்ன?">📊 தணிக்கை விதிகள் (பிரிவு 80)</button>
+                    </div>
+
+                    <!-- Chat Messages Stream Window -->
+                    <div class="chat-viewport" id="chat-window">
+                        <div class="message ai-message">
+                            <div class="bubble">
+                                <div class="welcome-chat-box">
+                                    <h4>🌾 வணக்கம்! நான் <strong>சககாரமித்ரா (SahakarMitra)</strong>.</h4>
+                                    <p>தமிழ்நாடு கூட்டுறவு சங்கங்கள் சட்டம் 1983, பயிர்க்கடன், உரம் மானியம், பொதுக்குழு விதிகள் மற்றும் விவசாய ஆலோசனைகள் பற்றிய உங்கள் கேள்விகளை கேளுங்கள்.</p>
+                                    <p class="welcome-sub">மைக் பொத்தானை அழுத்தி தமிழிலேயே நேரடியாகப் பேசலாம் அல்லது கீழே டைப் செய்யலாம்!</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Floating Audio Read-Aloud Player Bar -->
+                    <div id="speaker-floating-bar" class="speaker-floating-bar" style="display: none;">
+                        <div class="speaker-info">
+                            <div class="speaker-wave">
+                                <span></span><span></span><span></span><span></span>
+                            </div>
+                            <span id="speaker-status-text" class="speaker-label">பேசுகிறது (Speaking...)</span>
+                        </div>
+                        <div class="speaker-actions-group">
+                            <button type="button" id="pause-speaker-btn" class="speaker-ctrl-btn pause-ctrl-btn" title="Pause / Resume">
+                                <i class="ri-pause-circle-line"></i>
+                                <span id="pause-btn-text">இடைநிறுத்து</span>
+                            </button>
+                            <button type="button" id="stop-speaker-btn" class="speaker-ctrl-btn stop-ctrl-btn" title="Stop completely">
+                                <i class="ri-stop-circle-fill"></i>
+                                <span id="txt-stop-voice-btn">நிறுத்து (Stop)</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Live Speech Recognition Visual Box -->
+                    <div id="live-speech-box" class="live-speech-box" style="display: none;">
+                        <div class="live-speech-badge">
+                            <span class="live-dot"></span>
+                            <span id="live-speech-status">கேட்கிறது (Listening in தமிழ்)...</span>
+                        </div>
+                        <div id="live-speech-text" class="live-speech-text">இப்போது பேசுங்கள், உங்கள் பேச்சு இங்கே தெரியும்...</div>
+                        <button type="button" id="live-stop-btn" class="live-stop-btn" title="Stop recording and send">
+                            <i class="ri-stop-circle-fill"></i> <span id="txt-live-stop-btn">பேசி முடித்தேன் & கேள்</span>
+                        </button>
+                    </div>
+
+                    <!-- Chat Input Controls Form -->
+                    <div class="chat-input-wrapper">
+                        <form id="chat-form" class="input-form">
+                            <button type="button" id="voice-btn" class="action-btn voice-mic-btn" title="Speak question in Tamil (Microphone)">
+                                <i class="ri-mic-fill"></i>
+                            </button>
+                            <button type="button" id="input-stop-btn" class="action-btn cancel-btn" title="Stop audio / Cancel voice" style="display: none;">
+                                <i class="ri-stop-circle-fill"></i>
+                            </button>
+                            <input type="text" id="text-input" placeholder="உங்கள் கேள்வியை தமிழில் தட்டச்சு செய்யவும் அல்லது மைக் அழுத்தவும்..." autocomplete="off">
+                            <button type="submit" id="send-btn" class="action-btn send-btn" title="Send Question">
+                                <i class="ri-send-plane-2-fill"></i>
+                            </button>
+                        </form>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- ============================================== -->
+            <!-- TAB 3: LOCATION-BASED WEATHER & IRRIGATION -->
+            <!-- ============================================== -->
+            <section class="tab-page-view" id="tab-weather">
+                <div class="weather-page-layout">
+                    
+                    <!-- Weather Banner Card -->
+                    <div class="weather-hero-card">
+                        <div class="w-hero-top">
+                            <div>
+                                <span class="w-district-badge" id="w-page-district">📍 தஞ்சாவூர் (Thanjavur)</span>
+                                <h2 class="w-page-heading" id="txt-weather-forecast-title">இன்றைய வானிலை & விவசாய நீர்ப்பாசன வழிகாட்டி</h2>
+                                <p class="w-page-desc" id="txt-weather-forecast-desc">வட்டார வேளாண் வானிலை மற்றும் மழை முன்னறிவிப்பு</p>
+                            </div>
+                            <button type="button" class="action-outline-btn light" id="btn-refresh-weather">
+                                <i class="ri-refresh-line"></i> <span id="txt-refresh-weather">புதுப்பி</span>
+                            </button>
+                        </div>
+
+                        <div class="w-hero-grid">
+                            <div class="w-temp-display">
+                                <i class="ri-sun-cloudy-line w-big-icon" id="w-big-icon"></i>
+                                <div>
+                                    <div class="w-degrees" id="w-degrees">32°C</div>
+                                    <div class="w-condition-text" id="w-condition-text">பகுதி மேகமூட்டம் (Partly Cloudy)</div>
+                                    <div class="w-feels-like" id="w-feels-like">உணரப்படும் வெப்பநிலை: 36°C</div>
+                                </div>
+                            </div>
+
+                            <div class="w-stats-grid">
+                                <div class="w-stat-item">
+                                    <i class="ri-rainy-line"></i>
+                                    <div>
+                                        <span class="label" id="lbl-rain-prob">மழை வாய்ப்பு</span>
+                                        <span class="value" id="val-rain-prob">25% (குறைவு)</span>
+                                    </div>
+                                </div>
+                                <div class="w-stat-item">
+                                    <i class="ri-drop-line"></i>
+                                    <div>
+                                        <span class="label" id="lbl-humidity-full">காற்றின் ஈரப்பதம்</span>
+                                        <span class="value" id="val-humidity-full">68%</span>
+                                    </div>
+                                </div>
+                                <div class="w-stat-item">
+                                    <i class="ri-windy-line"></i>
+                                    <div>
+                                        <span class="label" id="lbl-wind-full">காற்று வேகம்</span>
+                                        <span class="value" id="val-wind-full">14 km/h (தென்கிழக்கு)</span>
+                                    </div>
+                                </div>
+                                <div class="w-stat-item">
+                                    <i class="ri-sun-line"></i>
+                                    <div>
+                                        <span class="label" id="lbl-uv-index">புற ஊதா குறியீடு (UV)</span>
+                                        <span class="value" id="val-uv-index">7 (மிதமானது)</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Irrigation & Agro Spraying Suitability -->
+                    <div class="weather-two-col">
+                        
+                        <!-- Smart Irrigation Advice -->
+                        <div class="dash-card">
+                            <div class="card-header-flex">
+                                <div class="header-icon-title">
+                                    <div class="badge-icon-bg blue"><i class="ri-water-flash-fill"></i></div>
+                                    <div>
+                                        <h3 class="card-title" id="txt-irrigation-card-title">நீர் மேலாண்மை & பாசன வழிகாட்டி</h3>
+                                        <p class="card-subtitle" id="txt-irrigation-card-sub">மண் ஈரப்பதம் மற்றும் மழை முன்னறிவிப்பு அடிப்படையிலானது</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="irrigation-advice-box" id="irrigation-advice-box">
+                                <div class="advice-status-badge optimal">
+                                    <i class="ri-checkbox-circle-fill"></i>
+                                    <span id="txt-irrigation-status-tag">இன்று மிதமான பாசனம் போதுமானது</span>
+                                </div>
+                                <p class="advice-detail" id="txt-irrigation-detail">
+                                    அடுத்த 24 மணி நேரத்திற்கு பலத்த மழை வாய்ப்பு இல்லை. சம்பா நெல் வயலில் 2-3 செ.மீ நீர்மட்டம் இருக்குமாறு பார்த்துக்கொள்ளவும்.
+                                </p>
+                                <div class="irrigation-steps">
+                                    <div class="i-step"><i class="ri-time-line"></i> <strong id="lbl-best-time">பாசனத்திற்கு உகந்த நேரம்:</strong> <span id="val-best-time">காலை 6:00 - 8:30 அல்லது மாலை 5:00 மணி</span></div>
+                                    <div class="i-step"><i class="ri-alert-line"></i> <strong id="lbl-water-save">தண்ணீர் சிக்கனம்:</strong> <span id="val-water-save">காய்ச்சலும் பாய்ச்சலுமாக நீர் பாய்ச்சுவது வேர் வளர்ச்சிக்கு நல்லது.</span></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 5-Day Agro Weather Forecast -->
+                        <div class="dash-card">
+                            <div class="card-header-flex">
+                                <div class="header-icon-title">
+                                    <div class="badge-icon-bg green"><i class="ri-calendar-event-fill"></i></div>
+                                    <div>
+                                        <h3 class="card-title" id="txt-forecast-5d-title">5 நாள் விவசாய வானிலை முன்னறிவிப்பு</h3>
+                                        <p class="card-subtitle" id="txt-forecast-5d-sub">வேளாண் திட்டமிடல்</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="forecast-5d-list" id="forecast-5d-list">
+                                <!-- Generated Dynamically -->
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================== -->
+            <!-- TAB: GOVERNMENT SCHEMES & SUBSIDIES -->
+            <!-- ============================================== -->
+            <section class="tab-page-view" id="tab-schemes">
+                <div class="schemes-page-layout">
+                    
+                    <div class="schemes-header-bar">
+                        <div>
+                            <h2 class="section-title" id="txt-schemes-title">அரசு திட்டங்கள், மானியங்கள் & கூட்டுறவு கடன்கள்</h2>
+                            <p class="section-desc" id="txt-schemes-desc">விவசாயிகளுக்கான தமிழ்நாடு மற்றும் மத்திய அரசு நலத்திட்டங்களின் முழுமையான கையேடு</p>
+                        </div>
+                        <div class="schemes-filter-group">
+                            <button type="button" class="scheme-tab-btn active" data-category="all" id="btn-scheme-all">அனைத்தும்</button>
+                            <button type="button" class="scheme-tab-btn" data-category="loan" id="btn-scheme-loan">கூட்டுறவு கடன்</button>
+                            <button type="button" class="scheme-tab-btn" data-category="subsidy" id="btn-scheme-subsidy">விவசாய மானியம்</button>
+                            <button type="button" class="scheme-tab-btn" data-category="insurance" id="btn-scheme-insurance">பயிர் காப்பீடு</button>
+                        </div>
+                    </div>
+
+                    <div class="schemes-cards-grid" id="schemes-cards-grid">
+                        <!-- Dynamic Schemes Cards Generated by script.js -->
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- ============================================== -->
+            <!-- TAB: FARM JOURNAL & EXPENSE DIARY (விவசாய நாட்குறிப்பு) -->
+            <!-- ============================================== -->
+            <section class="tab-page-view" id="tab-journal">
+                <div class="journal-page-layout">
+                    
+                    <div class="journal-header-flex">
+                        <div>
+                            <h2 class="section-title" id="txt-journal-title">என் பண்ணை நாட்குறிப்பு & வரவு-செலவு கணக்கு</h2>
+                            <p class="section-desc" id="txt-journal-desc">விதை, உரம், மருந்து, உழவுக்கூலி மற்றும் விளைச்சல் விற்பனையை எளிதாக குறித்து வையுங்கள்</p>
+                        </div>
+                        <button type="button" class="action-btn-primary" id="btn-open-add-journal">
+                            <i class="ri-add-circle-fill"></i>
+                            <span id="txt-add-journal-btn">புதிய பதிவு சேர்க்க</span>
+                        </button>
+                    </div>
+
+                    <!-- Journal Summary Statistics -->
+                    <div class="journal-summary-grid">
+                        <div class="j-stat-card expense">
+                            <span class="j-stat-label" id="lbl-total-expense">மொத்த செலவு (Expenses)</span>
+                            <span class="j-stat-val" id="total-expense-val">₹ 0</span>
+                        </div>
+                        <div class="j-stat-card income">
+                            <span class="j-stat-label" id="lbl-total-income">மொத்த வரவு (Income)</span>
+                            <span class="j-stat-val" id="total-income-val">₹ 0</span>
+                        </div>
+                        <div class="j-stat-card balance">
+                            <span class="j-stat-label" id="lbl-net-profit">நிகர லாபம் / இருப்பு (Balance)</span>
+                            <span class="j-stat-val" id="net-balance-val">₹ 0</span>
+                        </div>
+                    </div>
+
+                    <!-- Journal Entries List -->
+                    <div class="dash-card">
+                        <div class="card-header-flex">
+                            <h3 class="card-title" id="txt-recent-logs-title">சமீபத்திய பதிவுகள்</h3>
+                            <span class="entry-count-pill" id="journal-entry-count">0 பதிவுகள்</span>
+                        </div>
+                        
+                        <div class="journal-table-container">
+                            <table class="journal-table" id="journal-table">
+                                <thead>
+                                    <tr>
+                                        <th id="th-date">தேதி</th>
+                                        <th id="th-type">வகை</th>
+                                        <th id="th-crop">பயிர் / விவரம்</th>
+                                        <th id="th-amount">தொகை (₹)</th>
+                                        <th id="th-action">செயல்</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="journal-tbody">
+                                    <!-- Dynamic rows from LocalStorage -->
+                                </tbody>
+                            </table>
+                            <div class="empty-state-box" id="journal-empty-state" style="display: none;">
+                                <i class="ri-booklet-line empty-icon"></i>
+                                <h4 id="txt-empty-journal-title">இன்னும் பதிவுகள் எதுவும் இல்லை</h4>
+                                <p id="txt-empty-journal-desc">'புதிய பதிவு சேர்க்க' பொத்தானை அழுத்தி உங்கள் முதல் செலவு அல்லது வரவை பதிவு செய்யுங்கள்.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+        </main>
+
+        <!-- ============================================== -->
+        <!-- MODALS & DIALOGS -->
+        <!-- ============================================== -->
+
+        <!-- Location District Selector Modal -->
+        <div class="modal-overlay" id="location-modal" style="display: none;">
+            <div class="modal-card">
+                <div class="modal-header">
+                    <div class="modal-title-flex">
+                        <i class="ri-map-pin-user-fill modal-icon"></i>
+                        <div>
+                            <h3 id="txt-modal-loc-title">உங்கள் மாவட்டத்தை தேர்வு செய்யவும்</h3>
+                            <p id="txt-modal-loc-sub">வானிலை மற்றும் சந்தை விலை தகவல்களுக்காக</p>
+                        </div>
+                    </div>
+                    <button type="button" class="modal-close-btn" id="btn-close-loc-modal"><i class="ri-close-line"></i></button>
+                </div>
+                <div class="modal-body">
+                    <!-- GPS Auto-Detect Button -->
+                    <button type="button" class="gps-detect-btn" id="btn-auto-gps">
+                        <i class="ri-crosshair-2-line"></i>
+                        <span id="txt-gps-btn">தற்போதைய இருப்பிடத்தை தானாக கண்டறி (Auto Detect GPS)</span>
+                    </button>
+                    
+                    <div class="modal-divider"><span id="txt-modal-divider">அல்லது மாவட்டத்தை தேர்ந்தெடுக்கவும்</span></div>
+
+                    <div class="district-grid" id="district-selector-grid">
+                        <!-- Dynamic district buttons from script.js -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add Journal Entry Modal -->
+        <div class="modal-overlay" id="journal-modal" style="display: none;">
+            <div class="modal-card">
+                <div class="modal-header">
+                    <div class="modal-title-flex">
+                        <i class="ri-edit-2-fill modal-icon"></i>
+                        <h3 id="txt-modal-journal-title">புதிய வரவு / செலவு பதிவு</h3>
+                    </div>
+                    <button type="button" class="modal-close-btn" id="btn-close-journal-modal"><i class="ri-close-line"></i></button>
+                </div>
+                <div class="modal-body">
+                    <form id="journal-entry-form" class="modal-form">
+                        <div class="form-group">
+                            <label id="lbl-form-type">பதிவு வகை (Type):</label>
+                            <div class="type-radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="jtype" value="expense" checked>
+                                    <span class="radio-custom red" id="lbl-radio-expense">செலவு (Expense)</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="jtype" value="income">
+                                    <span class="radio-custom green" id="lbl-radio-income">வரவு (Income)</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label id="lbl-form-date">தேதி (Date):</label>
+                            <input type="date" id="journal-input-date" required class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label id="lbl-form-category">வகை (Category):</label>
+                            <select id="journal-input-category" class="form-input">
+                                <option value="விதை / நாற்று">விதை / நாற்று (Seeds)</option>
+                                <option value="உரம் / உட்டச்சத்து">உரம் / உட்டச்சத்து (Fertilizer)</option>
+                                <option value="மருந்து தெளிப்பு">பூச்சி மருந்து தெளிப்பு (Pesticide)</option>
+                                <option value="உழவு & டிராக்டர்">உழவு & டிராக்டர் வாடகை (Tractor)</option>
+                                <option value="நடவு & கூலி">நடவு & ஆட்கூலி (Labour)</option>
+                                <option value="நீர்ப்பாசனம் & மின்சாரம்">நீர்ப்பாசனம் & பம்புசெட் (Irrigation)</option>
+                                <option value="அறுவடை">அறுவடை கூலி (Harvest)</option>
+                                <option value="விளைச்சல் விற்பனை">விளைச்சல் விற்பனை வரவு (Crop Sale)</option>
+                                <option value="இதர">இதர செலவு (Other)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label id="lbl-form-amount">தொகை (Amount in ₹):</label>
+                            <input type="number" id="journal-input-amount" placeholder="எ.கா: 2500" required class="form-input" min="1">
+                        </div>
+                        <div class="form-group">
+                            <label id="lbl-form-desc">குறிப்பு / விவரம் (Notes):</label>
+                            <input type="text" id="journal-input-desc" placeholder="எ.கா: 2 மூட்டை டிஏபி உரம் வாங்கியது" class="form-input">
+                        </div>
+                        <div class="modal-footer-btns">
+                            <button type="button" class="btn-cancel" id="btn-cancel-journal">ரத்து செய்</button>
+                            <button type="submit" class="action-btn-primary" id="btn-save-journal">சேமி (Save)</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
